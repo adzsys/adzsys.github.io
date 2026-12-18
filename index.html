@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adz programming language</title>
+<meta name="description" content="Adz is a small, safe, readable programming language.">
+<link rel="icon" href="adz.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="brand" href="index.html"><img src="adz.png" alt="" width="32" height="32">Adz</a><nav><a href="index.html" aria-current=page>Overview</a><a href="docs.html">Documentation</a><a href="examples.html">Examples</a><a href="play.html">Try it</a><a href="speed.html">Speed</a><a href="uses.html">Use cases</a><a href="apps.html">Apps</a></nav></header>
+<main>
+
+<section class="hero">
+<img src="adz.png" alt="Adz icon" width="112" height="112">
+<h1>Adz</h1>
+<p class="lead">A small, safe, readable programming language. Blocks are set by indentation, values stay fixed unless you
+say otherwise, and mistakes are caught before the program runs.</p>
+<p><a class="button primary" href="docs.html">Read the documentation</a> <a class="button" href="examples.html">See examples</a> <a class="button" href="play.html">Try it in your browser</a></p>
+</section>
+<pre class="code" tabindex="0"><code><span class="k">let</span> name = <span class="s">"Adz"</span>
+<span class="k">let</span> <span class="k">mut</span> total = <span class="n">0</span>
+<span class="k">for</span> i <span class="k">in</span> <span class="n">1</span>..=<span class="n">5</span>:
+    total += i * i
+print(<span class="s">f"{name}: {total}"</span>)</code></pre><p class="label">Output</p><pre class="out" tabindex="0"><code>Adz: 55</code></pre>
+<div class="cards">
+<div><h2>Readable</h2><p>Indentation blocks, f-strings, lists, dicts, closures and slices. Integers never overflow.</p></div>
+<div><h2>Safe</h2><p><code>let</code> is fixed, types on parameters are checked, and errors are values you must handle.</p></div>
+<div><h2>One file to ship</h2><p>The toolchain is one native program. <code>adz build</code> makes a standalone Windows exe.</p></div>
+<div><h2>Batteries in Adz</h2><p>Arrays, linear algebra, statistics, deep learning and app screens, written in Adz.</p></div>
+</div>
+</main>
+<footer>Adz Systems &middot; <a href="https://github.com/adzsys">github.com/adzsys</a></footer>
+</body>
+</html>

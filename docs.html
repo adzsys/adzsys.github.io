@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentation - Adz</title>
+<meta name="description" content="Adz is a small, safe, readable programming language.">
+<link rel="icon" href="adz.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="brand" href="index.html"><img src="adz.png" alt="" width="32" height="32">Adz</a><nav><a href="index.html">Overview</a><a href="docs.html" aria-current=page>Documentation</a><a href="examples.html">Examples</a><a href="play.html">Try it</a><a href="speed.html">Speed</a><a href="uses.html">Use cases</a><a href="apps.html">Apps</a></nav></header>
+<main>
+
+<h1>Documentation</h1>
+<nav class="toc" aria-label="On this page"><a href="#start">Getting started</a><a href="#values">Values</a>
+<a href="#functions">Functions</a><a href="#types">Types and match</a><a href="#traits">Traits</a>
+<a href="#errors">Errors</a><a href="#safety">Checks</a><a href="#modules">Modules</a><a href="#libraries">Libraries</a>
+<a href="#apps">App screens</a><a href="#windows">Windows functions</a><a href="#limits">Limits</a></nav>
+
+<h2 id="start">Getting started</h2>
+<p>The toolchain is <code>adz.exe</code> for Windows and needs nothing installed to run. There is no download yet and
+the source is not public for now; you can <a href="play.html">run Adz programs in your browser</a>.</p>
+<pre class="code" tabindex="0"><code>adz file.adz [args]               run a program
+adz check file.adz                report mistakes, run nothing
+adz build file.adz [-o app.exe]   make one standalone exe
+adz test [folder]                 run the tests of a folder
+adz                               interactive prompt</code></pre>
+
+<h2 id="values">Values</h2>
+<p><code>let</code> makes a fixed name, <code>let mut</code> one that can change. Conditions must be real booleans.
+Control flow is <code>if</code> / <code>elif</code> / <code>else</code>, <code>while</code> and <code>for x in items</code>;
+ranges are <code>0..n</code> and <code>0..=n</code>.</p>
+<pre class="code" tabindex="0"><code><span class="k">let</span> nums = [<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>, <span class="n">4</span>, <span class="n">5</span>]
+print(nums.map(|x| x * x))
+print(nums[<span class="n">1</span>..<span class="n">3</span>], nums[-<span class="n">1</span>])
+
+<span class="k">let</span> ages = {<span class="s">"ann"</span>: <span class="n">31</span>, <span class="s">"bo"</span>: <span class="n">27</span>}
+<span class="k">for</span> (who, age) <span class="k">in</span> ages:
+    print(<span class="s">f"{who:&lt;4} {age}"</span>)
+
+print(<span class="s">f"{1234567:,}  {3.14159:.2f}"</span>)
+print(<span class="n">2</span> ** <span class="n">100</span>)</code></pre><p class="label">Output</p><pre class="out" tabindex="0"><code>[1, 4, 9, 16, 25]
+[2, 3] 5
+ann  31
+bo   27
+1,234,567  3.14
+1267650600228229401496703205376</code></pre>
+
+<h2 id="functions">Functions</h2>
+<p>Parameters and results can be typed, arguments can have defaults and be named, and functions close over the names
+around them. A short function is written <code>|x| x + 1</code>.</p>
+<pre class="code" tabindex="0"><code><span class="k">fn</span> greet(name: str, greeting: str = <span class="s">"Hello"</span>) -&gt; str:
+    <span class="k">return</span> <span class="s">f"{greeting}, {name}!"</span>
+
+print(greet(<span class="s">"Ann"</span>))
+print(greet(<span class="s">"Bo"</span>, greeting=<span class="s">"Hi"</span>))
+
+<span class="k">fn</span> make_counter():
+    <span class="k">let</span> <span class="k">mut</span> count = <span class="n">0</span>
+    <span class="k">fn</span> next():
+        count += <span class="n">1</span>
+        <span class="k">return</span> count
+    <span class="k">return</span> next
+
+<span class="k">let</span> next = make_counter()
+next()
+print(next())</code></pre><p class="label">Output</p><pre class="out" tabindex="0"><code>Hello, Ann!
+Hi, Bo!
+2</code></pre>
+
+<h2 id="types">Types and match</h2>
+<p><code>struct</code> holds fields, <code>enum</code> lists alternatives, <code>impl</code> adds methods (<code>mut self</code>
+for those that change the value). <code>match</code> takes values apart, with guards and <code>|</code>.</p>
+<pre class="code" tabindex="0"><code><span class="k">struct</span> Point:
+    x: float
+    y: float
+
+<span class="k">impl</span> Point:
+    <span class="k">fn</span> shift(<span class="k">mut</span> <span class="k">self</span>, dx: float, dy: float):
+        <span class="k">self</span>.x += dx
+        <span class="k">self</span>.y += dy
+
+<span class="k">enum</span> Shape:
+    Circle(r)
+    Rect(w, h)
+
+<span class="k">fn</span> area(s: Shape) -&gt; float:
+    <span class="k">return</span> <span class="k">match</span> s:
+        Shape.Circle(r) =&gt; <span class="n">3.14159</span> * r * r
+        Shape.Rect(w, h) =&gt; w * h
+
+<span class="k">let</span> <span class="k">mut</span> p = Point(<span class="n">1</span>, <span class="n">1</span>)
+p.shift(<span class="n">2</span>, <span class="n">3</span>)
+print(p)
+print(area(Shape.Circle(<span class="n">2</span>)), area(Shape.Rect(<span class="n">3</span>, <span class="n">4</span>)))</code></pre><p class="label">Output</p><pre class="out" tabindex="0"><code>Point(x=3.0, y=4.0)
+12.56636 12.0</code></pre>
+
+<h2 id="traits">Traits</h2>
+<p>A trait names methods several types share and may give default ones.</p>
+<pre class="code" tabindex="0"><code><span class="k">trait</span> Animal:
+    <span class="k">fn</span> name(<span class="k">self</span>) -&gt; str
+    <span class="k">fn</span> sound(<span class="k">self</span>) -&gt; str
+    <span class="k">fn</span> speak(<span class="k">self</span>) -&gt; str:
+        <span class="k">return</span> <span class="s">f"{self.name()} says {self.sound()}"</span>
+
+<span class="k">struct</span> Dog:
+    id: int
+
+<span class="k">impl</span> Animal <span class="k">for</span> Dog:
+    <span class="k">fn</span> name(<span class="k">self</span>) -&gt; str:
+        <span class="k">return</span> <span class="s">"Rex"</span>
+    <span class="k">fn</span> sound(<span class="k">self</span>) -&gt; str:
+        <span class="k">return</span> <span class="s">"woof"</span>
+
+print(Dog(<span class="n">1</span>).speak())</code></pre><p class="label">Output</p><pre class="out" tabindex="0"><code>Rex says woof</code></pre>
+
+<h2 id="errors">Errors</h2>
+<p>There are no exceptions. A function that can fail returns <code>Result</code> (<code>Ok</code> or <code>Err</code>);
+a value that may be missing is an <code>Option</code> (<code>Some</code> or <code>None</code>). <code>?</code> hands an
+error to the caller.</p>
+<pre class="code" tabindex="0"><code><span class="k">fn</span> half(n: int) -&gt; Result:
+    <span class="k">if</span> n % <span class="n">2</span> != <span class="n">0</span>:
+        <span class="k">return</span> Err(<span class="s">f"{n} is odd"</span>)
+    <span class="k">return</span> Ok(n // <span class="n">2</span>)
+
+<span class="k">fn</span> quarter(n: int) -&gt; Result:
+    <span class="k">let</span> h = half(n)?
+    <span class="k">return</span> half(h)
+
+<span class="k">for</span> n <span class="k">in</span> [<span class="n">8</span>, <span class="n">6</span>]:
+    <span class="k">match</span> quarter(n):
+        Ok(v) =&gt; print(n, <span class="s">"gives"</span>, v)
+        Err(why) =&gt; print(n, <span class="s">"failed:"</span>, why)</code></pre><p class="label">Output</p><pre class="out" tabindex="0"><code>8 gives 2
+6 failed: 3 is odd</code></pre>
+
+<h2 id="safety">Checks before running</h2>
+<p><code>adz check</code> reads the whole file and refuses undefined names, changes to fixed values, a <code>?</code>
+outside a function and a trait implementation that misses methods.</p>
+<pre class="code" tabindex="0"><code><span class="k">let</span> total = <span class="n">0</span>
+total += <span class="n">1</span>
+print(totl)</code></pre><p class="label">Output</p><pre class="out" tabindex="0"><code>error: cannot assign twice to immutable &#x27;total&#x27; (declare it with &#x27;let mut&#x27;)
+  --&gt; main.adz:2</code></pre>
+
+<h2 id="modules">Modules</h2>
+<p><code>use fs</code> loads a built-in module, <code>use "other.adz" as other</code> a file (path relative to your file).
+Built in: <code>math</code>, <code>fs</code>, <code>os</code>, <code>time</code>, <code>random</code>, <code>json</code>,
+<code>sys</code>, <code>tensor</code> and <code>ffi</code>.</p>
+<pre class="code" tabindex="0"><code><span class="k">use</span> fs
+<span class="k">use</span> json
+
+<span class="k">let</span> sales = [{<span class="s">"item"</span>: <span class="s">"tea"</span>, <span class="s">"qty"</span>: <span class="n">3</span>}, {<span class="s">"item"</span>: <span class="s">"rice"</span>, <span class="s">"qty"</span>: <span class="n">5</span>}]
+fs.write(<span class="s">"sales.json"</span>, json.stringify(sales)).unwrap()
+
+<span class="k">let</span> text = fs.read(<span class="s">"sales.json"</span>).unwrap()
+<span class="k">let</span> rows = json.parse(text).unwrap()
+print(<span class="s">"items:"</span>, rows.map(|r| r[<span class="s">"item"</span>]).join(<span class="s">", "</span>))
+print(<span class="s">"total:"</span>, rows.map(|r| r[<span class="s">"qty"</span>]).sum())
+
+<span class="k">match</span> fs.read(<span class="s">"missing.txt"</span>):
+    Ok(_) =&gt; print(<span class="s">"read"</span>)
+    Err(_) =&gt; print(<span class="s">"no such file"</span>)
+fs.remove(<span class="s">"sales.json"</span>)</code></pre><p class="label">Output</p><pre class="out" tabindex="0"><code>items: tea, rice
+total: 8
+no such file</code></pre>
+
+<h2 id="libraries">Libraries</h2>
+<p>Written in Adz. Load one with <code>use "lib/grid.adz" as grid</code>.</p>
+<div class="scroll" tabindex="0"><table>
+<tr><th>Library</th><th>Area</th><th>Main functions</th></tr>
+<tr><td>grid</td><td>Arrays</td><td>zeros, ones, arange, linspace, reshape, broadcasting arithmetic, matmul, transpose</td></tr>
+<tr><td>matrix</td><td>Linear algebra</td><td>solve, inv, det, rank, cholesky, qr, eigh, svd, lstsq</td></tr>
+<tr><td>funcs</td><td>Special functions</td><td>factorial, comb, erf, gamma, beta, softmax, logsumexp</td></tr>
+<tr><td>calculus</td><td>Integration</td><td>quad, dblquad, trapz, simpson, solve_ivp, odeint</td></tr>
+<tr><td>search</td><td>Optimisation</td><td>bisect, brentq, newton, bfgs, nelder_mead, least_squares, curve_fit</td></tr>
+<tr><td>curves</td><td>Interpolation</td><td>interp1d, cubic_spline, polyfit, polyval, roots</td></tr>
+<tr><td>signal</td><td>Signals</td><td>fft, ifft, convolve, correlate, moving_average</td></tr>
+<tr><td>measure</td><td>Statistics</td><td>mean, stdev, pearsonr, linregress, distributions, t-tests, chisquare</td></tr>
+<tr><td>learn</td><td>Deep learning</td><td>automatic differentiation, mlp, transformer, losses, sgd, adam, fit</td></tr>
+<tr><td>ui</td><td>App screens</td><td>run, state, column, row, card, text, button, input, checkbox, timer</td></tr>
+</table></div>
+<p><code>use tensor</code> gives number arrays stored in one block of memory. Matrix products run on all processor cores
+and use AVX2 when the processor has it; <code>ADZ_THREADS</code> limits the threads.</p>
+
+<h2 id="apps">App screens</h2>
+<p>A component is a function that returns elements; events call Adz functions. <code>ui.run</code> opens a Windows window.
+<code>adz build app.adz --window</code> makes an exe without a console. The same source can also be packaged as a web
+page (this part is new and still changing).</p>
+<pre class="code" tabindex="0"><code><span class="k">use</span> <span class="s">"lib/ui.adz"</span> <span class="k">as</span> ui
+
+<span class="k">let</span> <span class="k">mut</span> state = {<span class="s">"count"</span>: <span class="n">0</span>}
+
+<span class="k">fn</span> add():
+    state[<span class="s">"count"</span>] += <span class="n">1</span>
+
+<span class="k">fn</span> app():
+    <span class="k">return</span> ui.column([
+        ui.text(<span class="s">f"{state['count']} clicks"</span>, <span class="s">"big"</span>),
+        ui.button(<span class="s">"Add one"</span>, add, <span class="s">"primary"</span>)], <span class="s">"center"</span>)
+
+ui.run(app, title=<span class="s">"Counter"</span>, width=<span class="n">320</span>, height=<span class="n">240</span>)</code></pre>
+
+<h2 id="windows">Windows functions</h2>
+<p><code>use ffi</code> calls any function in a DLL, reads and writes raw memory and turns an Adz function into a callback.
+A wrong address or signature ends the program, so keep it inside small wrapper functions.</p>
+
+<h2 id="limits">Limits today</h2>
+<ul><li>Windows only for the desktop toolchain; no GPU support.</li>
+<li>Machine code is made for x86-64 only; types are mostly checked while the program runs; no package manager.</li>
+<li>No convolution or recurrent layers and no sparse arrays.</li></ul>
+</main>
+<footer>Adz Systems &middot; <a href="https://github.com/adzsys">github.com/adzsys</a></footer>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Examples - Adz</title>
+<meta name="description" content="Adz is a small, safe, readable programming language.">
+<link rel="icon" href="adz.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="brand" href="index.html"><img src="adz.png" alt="" width="32" height="32">Adz</a><nav><a href="index.html">Overview</a><a href="docs.html">Documentation</a><a href="examples.html" aria-current=page>Examples</a><a href="play.html">Try it</a><a href="speed.html">Speed</a><a href="uses.html">Use cases</a><a href="apps.html">Apps</a></nav></header>
+<main>
+<h1>Examples</h1><p>Each output below is what the program printed when this page was built.</p><h2>Files and JSON</h2><pre class="code" tabindex="0"><code><span class="k">use</span> fs
+<span class="k">use</span> json
+
+<span class="k">let</span> sales = [{<span class="s">"item"</span>: <span class="s">"tea"</span>, <span class="s">"qty"</span>: <span class="n">3</span>}, {<span class="s">"item"</span>: <span class="s">"rice"</span>, <span class="s">"qty"</span>: <span class="n">5</span>}]
+fs.write(<span class="s">"sales.json"</span>, json.stringify(sales)).unwrap()
+
+<span class="k">let</span> text = fs.read(<span class="s">"sales.json"</span>).unwrap()
+<span class="k">let</span> rows = json.parse(text).unwrap()
+print(<span class="s">"items:"</span>, rows.map(|r| r[<span class="s">"item"</span>]).join(<span class="s">", "</span>))
+print(<span class="s">"total:"</span>, rows.map(|r| r[<span class="s">"qty"</span>]).sum())
+
+<span class="k">match</span> fs.read(<span class="s">"missing.txt"</span>):
+    Ok(_) =&gt; print(<span class="s">"read"</span>)
+    Err(_) =&gt; print(<span class="s">"no such file"</span>)
+fs.remove(<span class="s">"sales.json"</span>)</code></pre><p class="label">Output</p><pre class="out" tabindex="0"><code>items: tea, rice
+total: 8
+no such file</code></pre><h2>Maths: integrals, roots, equations</h2><pre class="code" tabindex="0"><code><span class="k">use</span> <span class="s">"lib/grid.adz"</span> <span class="k">as</span> grid
+<span class="k">use</span> <span class="s">"lib/calculus.adz"</span> <span class="k">as</span> calculus
+<span class="k">use</span> <span class="s">"lib/search.adz"</span> <span class="k">as</span> search
+<span class="k">use</span> <span class="s">"lib/matrix.adz"</span> <span class="k">as</span> matrix
+
+<span class="k">let</span> area = calculus.quad(|x| math.sin(x), <span class="n">0.0</span>, grid.PI)
+print(<span class="s">"integral of sin on 0..pi:"</span>, grid.round_to(area, <span class="n">6</span>))
+<span class="k">let</span> root = search.brentq(|x| x * x - <span class="n">2.0</span>, <span class="n">0.0</span>, <span class="n">2.0</span>)
+print(<span class="s">"root of x^2 - 2:"</span>, grid.round_to(root, <span class="n">6</span>))
+print(<span class="s">"solve:"</span>, grid.round_to(matrix.solve([[<span class="n">2.0</span>, <span class="n">1.0</span>], [<span class="n">1.0</span>, <span class="n">3.0</span>]], [<span class="n">3.0</span>, <span class="n">5.0</span>]), <span class="n">6</span>))</code></pre><p class="label">Output</p><pre class="out" tabindex="0"><code>integral of sin on 0..pi: 2.0
+root of x^2 - 2: 1.414214
+solve: [0.8, 1.4]</code></pre><h2>Statistics</h2><pre class="code" tabindex="0"><code><span class="k">use</span> <span class="s">"lib/grid.adz"</span> <span class="k">as</span> grid
+<span class="k">use</span> <span class="s">"lib/measure.adz"</span> <span class="k">as</span> measure
+
+<span class="k">let</span> hours = [<span class="n">1.0</span>, <span class="n">2.0</span>, <span class="n">3.0</span>, <span class="n">4.0</span>, <span class="n">5.0</span>]
+<span class="k">let</span> score = [<span class="n">2.1</span>, <span class="n">3.9</span>, <span class="n">6.2</span>, <span class="n">7.8</span>, <span class="n">10.1</span>]
+<span class="k">let</span> fit = measure.linregress(hours, score)
+print(<span class="s">"slope"</span>, grid.round_to(fit[<span class="s">"slope"</span>], <span class="n">3</span>), <span class="s">"r2"</span>, grid.round_to(fit[<span class="s">"r2"</span>], <span class="n">4</span>))
+print(<span class="s">"mean"</span>, grid.round_to(measure.mean(score), <span class="n">3</span>), <span class="s">"stdev"</span>, grid.round_to(measure.stdev(score), <span class="n">3</span>))</code></pre><p class="label">Output</p><pre class="out" tabindex="0"><code>slope 1.99 r2 0.9973
+mean 6.02 stdev 2.818</code></pre><h2>Train a small neural network</h2><pre class="code" tabindex="0"><code><span class="k">use</span> <span class="s">"lib/grid.adz"</span> <span class="k">as</span> grid
+<span class="k">use</span> <span class="s">"lib/learn.adz"</span> <span class="k">as</span> learn
+
+grid.seed(<span class="n">3</span>)
+<span class="k">let</span> (xs, ys) = learn.make_blobs(<span class="n">30</span>, [[<span class="n">0.0</span>, <span class="n">0.0</span>], [<span class="n">3.0</span>, <span class="n">3.0</span>], [-<span class="n">3.0</span>, <span class="n">3.0</span>]], <span class="n">0.5</span>)
+<span class="k">let</span> model = learn.mlp([<span class="n">2</span>, <span class="n">16</span>, <span class="n">3</span>])
+print(<span class="s">"parameters:"</span>, learn.count_parameters(model))
+learn.fit(model, xs, ys, <span class="n">30</span>, <span class="n">0.01</span>, <span class="n">16</span>, <span class="s">"adam"</span>, <span class="n">10</span>)
+print(<span class="s">"accuracy:"</span>, learn.accuracy(model, xs, ys))</code></pre><p class="label">Output</p><pre class="out" tabindex="0"><code>parameters: 99
+epoch 10: loss 0.0695
+epoch 20: loss 0.0137
+epoch 30: loss 0.0044
+accuracy: 1.0</code></pre><h2>Shapes with types</h2><pre class="code" tabindex="0"><code><span class="k">struct</span> Point:
+    x: float
+    y: float
+
+<span class="k">impl</span> Point:
+    <span class="k">fn</span> shift(<span class="k">mut</span> <span class="k">self</span>, dx: float, dy: float):
+        <span class="k">self</span>.x += dx
+        <span class="k">self</span>.y += dy
+
+<span class="k">enum</span> Shape:
+    Circle(r)
+    Rect(w, h)
+
+<span class="k">fn</span> area(s: Shape) -&gt; float:
+    <span class="k">return</span> <span class="k">match</span> s:
+        Shape.Circle(r) =&gt; <span class="n">3.14159</span> * r * r
+        Shape.Rect(w, h) =&gt; w * h
+
+<span class="k">let</span> <span class="k">mut</span> p = Point(<span class="n">1</span>, <span class="n">1</span>)
+p.shift(<span class="n">2</span>, <span class="n">3</span>)
+print(p)
+print(area(Shape.Circle(<span class="n">2</span>)), area(Shape.Rect(<span class="n">3</span>, <span class="n">4</span>)))</code></pre><p class="label">Output</p><pre class="out" tabindex="0"><code>Point(x=3.0, y=4.0)
+12.56636 12.0</code></pre><h2>Error handling</h2><pre class="code" tabindex="0"><code><span class="k">fn</span> half(n: int) -&gt; Result:
+    <span class="k">if</span> n % <span class="n">2</span> != <span class="n">0</span>:
+        <span class="k">return</span> Err(<span class="s">f"{n} is odd"</span>)
+    <span class="k">return</span> Ok(n // <span class="n">2</span>)
+
+<span class="k">fn</span> quarter(n: int) -&gt; Result:
+    <span class="k">let</span> h = half(n)?
+    <span class="k">return</span> half(h)
+
+<span class="k">for</span> n <span class="k">in</span> [<span class="n">8</span>, <span class="n">6</span>]:
+    <span class="k">match</span> quarter(n):
+        Ok(v) =&gt; print(n, <span class="s">"gives"</span>, v)
+        Err(why) =&gt; print(n, <span class="s">"failed:"</span>, why)</code></pre><p class="label">Output</p><pre class="out" tabindex="0"><code>8 gives 2
+6 failed: 3 is odd</code></pre><h2>A window with a button</h2><pre class="code" tabindex="0"><code><span class="k">use</span> <span class="s">"lib/ui.adz"</span> <span class="k">as</span> ui
+
+<span class="k">let</span> <span class="k">mut</span> state = {<span class="s">"count"</span>: <span class="n">0</span>}
+
+<span class="k">fn</span> add():
+    state[<span class="s">"count"</span>] += <span class="n">1</span>
+
+<span class="k">fn</span> app():
+    <span class="k">return</span> ui.column([
+        ui.text(<span class="s">f"{state['count']} clicks"</span>, <span class="s">"big"</span>),
+        ui.button(<span class="s">"Add one"</span>, add, <span class="s">"primary"</span>)], <span class="s">"center"</span>)
+
+ui.run(app, title=<span class="s">"Counter"</span>, width=<span class="n">320</span>, height=<span class="n">240</span>)</code></pre>
+</main>
+<footer>Adz Systems &middot; <a href="https://github.com/adzsys">github.com/adzsys</a></footer>
+</body>
+</html>

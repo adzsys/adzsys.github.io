@@ -1,0 +1,46 @@
+:root { --bg:#f5f5f7; --surface:#fff; --text:#1d1d1f; --muted:#5c5c64; --line:#d2d2d7; --accent:#0058c9; --code:#fbfbfd;
+  --k:#9b2393; --s:#b3241c; --n:#1c5cab; --c:#5c6a72; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --bg:#1c1c1e; --surface:#2c2c2e; --text:#f2f2f7; --muted:#a5a5ac;
+  --line:#48484a; --accent:#64a8ff; --code:#242426; --k:#ff7ab2; --s:#ff8170; --n:#7fb4ff; --c:#98a2ab; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:1rem/1.6 -apple-system, "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+header { display:flex; flex-wrap:wrap; gap:1rem; align-items:center; justify-content:space-between; padding:.5rem 1.5rem; background:var(--surface); border-bottom:1px solid var(--line); }
+.brand { display:flex; gap:.5rem; align-items:center; font-weight:700; font-size:1.25rem; color:var(--text); }
+nav { display:flex; flex-wrap:wrap; gap:.25rem; }
+nav a { padding:.25rem .75rem; border-radius:.5rem; min-height:2rem; }
+nav a[aria-current] { background:var(--bg); color:var(--text); font-weight:600; }
+a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+a:focus-visible, pre:focus-visible, .scroll:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+main { max-width:52rem; margin:0 auto; padding:1.5rem 1rem 3rem; }
+h1 { font-size:2rem; line-height:1.2; } h2 { font-size:1.25rem; margin:2rem 0 .5rem; }
+.hero { text-align:center; } .hero h1 { margin:.5rem 0; font-size:2.5rem; }
+.lead { color:var(--muted); font-size:1.125rem; max-width:36rem; margin:0 auto 1rem; }
+.button { display:inline-block; padding:.5rem 1rem; margin:.25rem; border:1px solid var(--line); border-radius:.5rem; background:var(--surface); }
+.primary { background:var(--accent); border-color:var(--accent); color:var(--bg); font-weight:600; }
+.cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(15rem, 1fr)); gap:1rem; margin-top:1.5rem; }
+.cards > div { background:var(--surface); border:1px solid var(--line); border-radius:.75rem; padding:0 1rem; }
+.cards h2 { margin-top:1rem; }
+code { font-family:ui-monospace, "Cascadia Mono", Consolas, monospace; font-size:.9375em; }
+pre { overflow-x:auto; padding:1rem; border:1px solid var(--line); border-radius:.75rem; background:var(--code); line-height:1.5; }
+pre.out { background:var(--surface); }
+.label { margin:0 0 -.5rem; color:var(--muted); font-size:.875rem; }
+.k { color:var(--k); } .s { color:var(--s); } .n { color:var(--n); } .c { color:var(--c); }
+.toc { background:var(--surface); border:1px solid var(--line); border-radius:.75rem; padding:.5rem; }
+.scroll { overflow-x:auto; } table { border-collapse:collapse; width:100%; background:var(--surface); }
+th, td { text-align:left; vertical-align:top; padding:.5rem; border:1px solid var(--line); }
+footer { text-align:center; color:var(--muted); padding:1.5rem; border-top:1px solid var(--line); }
+.appgrid { display:grid; grid-template-columns:repeat(auto-fill, minmax(15rem, 1fr)); gap:1rem; margin:1rem 0; }
+.app { background:var(--surface); border:1px solid var(--line); border-radius:.75rem; padding:1rem; }
+.app h3 { margin:.5rem 0 .25rem; font-size:1.0625rem; } .app p { margin:.25rem 0; }
+.app img { border-radius:.75rem; }
+.how { color:var(--muted); font-size:.9375rem; }
+.tag { font-size:.75rem; font-weight:600; padding:.0625rem .5rem; border:1px solid var(--line); border-radius:1rem; color:var(--muted); vertical-align:middle; }
+h3 { font-size:1.0625rem; margin:1.5rem 0 .25rem; }
+.bar { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; }
+select, button, textarea { font:inherit; color:var(--text); }
+select { background:var(--surface); border:1px solid var(--line); border-radius:.5rem; min-height:2.5rem; padding:0 .5rem; }
+button.button { cursor:pointer; } button.primary { color:var(--bg); } button:disabled { opacity:.5; cursor:default; }
+textarea { width:100%; height:20rem; resize:vertical; padding:1rem; background:var(--code); border:1px solid var(--line); border-radius:.75rem; white-space:pre; font-family:ui-monospace, "Cascadia Mono", Consolas, monospace; font-size:.9375rem; }
+#output { min-height:6rem; max-height:20rem; white-space:pre-wrap; }
+.error { color:var(--s); }
+.times td, .times th { text-align:right; } .times tr > :first-child { text-align:left; }

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apps - Adz</title>
+<meta name="description" content="Adz is a small, safe, readable programming language.">
+<link rel="icon" href="adz.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="brand" href="index.html"><img src="adz.png" alt="" width="32" height="32">Adz</a><nav><a href="index.html">Overview</a><a href="docs.html">Documentation</a><a href="examples.html">Examples</a><a href="play.html">Try it</a><a href="speed.html">Speed</a><a href="uses.html">Use cases</a><a href="apps.html" aria-current=page>Apps</a></nav></header>
+<main>
+
+<h1>Apps</h1>
+<p class="lead2">The apps below are made by Adz Systems. They are being moved to Adz; several
+Adz versions are first versions, and some apps have none yet. The source of most of them is private.</p>
+<div class="appgrid"><div class="app"><img src="apps/focus.png" alt="" width="64" height="64"><h3>Focus Sessions <span class="tag">Adz</span></h3><p>Work timer with tasks, a log of finished sessions and ranks.</p><p class="how">One Adz file for Windows, the web and the phone.</p></div><div class="app"><img src="apps/cli.png" alt="" width="64" height="64"><h3>AI CLI <span class="tag">Adz</span></h3><p>One prompt that opens Claude Code, OpenAI Codex and Google Antigravity.</p><p class="how">Adz for the prompt, a small C++ library for the system calls.</p></div><div class="app"><img src="apps/math.png" alt="" width="64" height="64"><h3>Math Puzzle <span class="tag">Adz</span></h3><p>Ten new word puzzles every day, four answers or "None of these".</p><p class="how">First Adz version for Windows, the web and the phone (daily quiz, practice, score and rank); the web page is still the full one.</p><p><a href="https://adzsys.github.io/math-puzzle/">Open the web app</a></p></div><div class="app"><img src="apps/editor.png" alt="" width="64" height="64"><h3>Adz Code Editor <span class="tag">Python</span></h3><p>Editor for Adz, Python and Julia with notebooks, a debugger and a profiler.</p><p class="how">A native window around a local web page; runs Adz through adz.exe.</p></div><div class="app"><img src="apps/pdf.png" alt="" width="64" height="64"><h3>PDF Reader <span class="tag">Web</span></h3><p>Reads research papers aloud, sentence by sentence, with a live transcript.</p><p class="how">One web page in a WebView2 window, also published as a phone app.</p><p><a href="https://adzsys.github.io/pdf-reader-web/">Open the web app</a></p></div><div class="app"><img src="apps/latex.png" alt="" width="64" height="64"><h3>LaTeX Renderer <span class="tag">Web</span></h3><p>Type LaTeX and see it rendered as you type.</p><p class="how">A web page with MathJax and TikZJax inside one exe.</p><p><a href="https://adzsys.github.io/latex-renderer-web/">Open the web app</a></p></div><div class="app"><img src="apps/sso.png" alt="" width="64" height="64"><h3>AI Sign-In <span class="tag">Adz</span></h3><p>Signs in to Claude, ChatGPT and Gemini once and opens the other apps.</p><p class="how">Adz windows with a browser pane; its browser profile is shared by the other apps.</p></div><div class="app"><img src="apps/chat.png" alt="" width="64" height="64"><h3>Multi-AI Chat <span class="tag">Adz</span></h3><p>Asks every AI the same question and shows the answers side by side.</p><p class="how">Fills in each site's chat box and clicks Send.</p></div><div class="app"><img src="apps/story.png" alt="" width="64" height="64"><h3>Story Studio</h3><p>A writer and two editors turn an idea into a story.</p><p class="how">Three web chats in a fixed order: draft, score, write.</p></div><div class="app"><img src="apps/reader.png" alt="" width="64" height="64"><h3>Book Reader <span class="tag">Adz</span></h3><p>Library and reader for the books Story Studio makes.</p><p class="how">The same code as Story Studio, started under another name.</p></div><div class="app"><img src="apps/synth.png" alt="" width="64" height="64"><h3>Image Synthesizer</h3><p>Draws one picture per job and has the other AIs review it.</p><p class="how">Web chats again, with a review loop.</p></div><div class="app"><img src="apps/sites.png" alt="" width="64" height="64"><h3>MovieMax <span class="tag">Adz</span></h3><p>Searches all your movie sites at once and plays the film.</p><p class="how">One card per site; a small browser that only opens your sites.</p></div><div class="app"><img src="apps/camera.png" alt="" width="64" height="64"><h3>Smart Camera <span class="tag">Adz</span></h3><p>Laptop camera as a recorder that says when someone comes in.</p><p class="how">Live picture with the time stamped in, clips, person watching.</p></div><div class="app"><img src="apps/widgets.png" alt="" width="64" height="64"><h3>Desktop Widgets <span class="tag">Adz</span></h3><p>Animated desktop with clock, weather, batteries, calendar and AI CLI card.</p><p class="how">A window placed behind the desktop icons, with a web page for the cards.</p></div><div class="app"><img src="apps/launcher.png" alt="" width="64" height="64"><h3>Quick Launcher</h3><p>Alt+Space, type, Enter: apps, folders, maths.</p><p class="how">A small tray app, no installer.</p></div><div class="app"><img src="apps/airpods.png" alt="" width="64" height="64"><h3>AirPods Battery</h3><p>Battery of your AirPods in a card, like on an iPhone.</p><p class="how">Listens to their Bluetooth broadcast; no pairing needed.</p></div></div>
+
+<h2 id="focus">How Focus Sessions is made</h2>
+<p>The whole app is one Adz file (<code>focus.adz</code>, 286 lines, plus a style file). The same file runs as a Windows
+window, a web page and a phone home-screen app. It has three parts: what is kept, what happens, what is drawn.</p>
+
+<h3>1. What is kept</h3>
+<p>Every word on the screen sits in one table, so a translation changes one place. The state is a dictionary saved as JSON;
+a damaged file starts fresh instead of crashing.</p>
+<pre class="code" tabindex="0"><code><span class="k">let</span> TEXT = {
+    <span class="s">"focus"</span>: <span class="s">"Focus"</span>, <span class="s">"short"</span>: <span class="s">"Short break"</span>, <span class="s">"long"</span>: <span class="s">"Long break"</span>,
+    <span class="s">"start"</span>: <span class="s">"Start"</span>, <span class="s">"pause"</span>: <span class="s">"Pause"</span>, <span class="s">"resume"</span>: <span class="s">"Resume"</span>, <span class="s">"reset"</span>: <span class="s">"Reset"</span>,
+    <span class="s">"pickTask"</span>: <span class="s">"Pick a task, or just start"</span>, <span class="s">"tasksTitle"</span>: <span class="s">"Tasks"</span>, <span class="s">"newTask"</span>: <span class="s">"What will you work on?"</span>, <span class="s">"add"</span>: <span class="s">"Add"</span>,
+    <span class="s">"remove"</span>: <span class="s">"Remove"</span>, <span class="s">"done"</span>: <span class="s">"Mark done"</span>, <span class="s">"undo"</span>: <span class="s">"Mark not done"</span>, <span class="s">"noTasks"</span>: <span class="s">"No tasks yet. Add one above."</span>,
+    <span class="s">"statsTitle"</span>: <span class="s">"Your focus"</span>, <span class="s">"today"</span>: <span class="s">"sessions today"</span>, <span class="s">"minutes"</span>: <span class="s">"minutes today"</span>, <span class="s">"streak"</span>: <span class="s">"day streak"</span>,
+    <span class="s">"top"</span>: <span class="s">"the top rank"</span>, <span class="s">"note"</span>: <span class="s">"Saved on this device."</span>, <span class="s">"timer"</span>: <span class="s">"Timer"</span>, <span class="s">"stats"</span>: <span class="s">"Statistics"</span>}
+
+<span class="k">fn</span> load_state():
+    <span class="k">let</span> <span class="k">mut</span> state = fresh()
+    <span class="k">let</span> text = ui.load(APP, FILE)
+    <span class="k">if</span> text != <span class="s">""</span>:
+        <span class="k">match</span> json.parse(text):
+            Ok(saved) <span class="k">if</span> type_of(saved) == <span class="s">"dict"</span>:
+                <span class="k">for</span> (key, value) <span class="k">in</span> saved:
+                    state[key] = value
+            _ =&gt; print(<span class="s">"saved data unreadable, starting fresh"</span>)
+    <span class="k">return</span> state
+
+<span class="k">fn</span> save():
+    ui.save(APP, FILE, json.stringify(state))
+    publish()</code></pre>
+
+<h3>2. What happens</h3>
+<p>The timer stores when the session <em>ends</em>, not how many seconds are left, so it stays right when the window is
+hidden. Plain functions change the state and save it.</p>
+<pre class="code" tabindex="0"><code><span class="k">fn</span> running() -&gt; bool:
+    <span class="k">return</span> state[<span class="s">"ends"</span>] &gt; <span class="n">0</span>
+
+<span class="k">fn</span> remaining() -&gt; int:
+    <span class="k">if</span> running():
+        <span class="k">return</span> max(<span class="n">0</span>, int(round(state[<span class="s">"ends"</span>] - time.now())))
+    <span class="k">return</span> total() <span class="k">if</span> state[<span class="s">"left"</span>] &lt; <span class="n">0</span> <span class="k">else</span> state[<span class="s">"left"</span>]
+
+<span class="k">fn</span> start():
+    <span class="k">if</span> running():
+        <span class="k">return</span>
+    <span class="k">let</span> left = remaining()
+    state[<span class="s">"ends"</span>] = time.now() + (left <span class="k">if</span> left &gt; <span class="n">0</span> <span class="k">else</span> total())
+    state[<span class="s">"left"</span>] = -<span class="n">1</span>
+    save()
+
+<span class="k">fn</span> pause():
+    <span class="k">if</span> running():
+        state[<span class="s">"left"</span>] = remaining()
+        state[<span class="s">"ends"</span>] = <span class="n">0.0</span>
+        save()
+
+<span class="k">fn</span> finish():
+    <span class="k">let</span> mode = state[<span class="s">"mode"</span>]
+    state[<span class="s">"log"</span>].push({<span class="s">"t"</span>: time.now(), <span class="s">"mode"</span>: mode, <span class="s">"min"</span>: LENGTH[mode], <span class="s">"task"</span>: task_name()})
+    <span class="k">let</span> i = find_task(state[<span class="s">"task"</span>])
+    <span class="k">if</span> mode == <span class="s">"focus"</span> <span class="k">and</span> i &gt;= <span class="n">0</span>:
+        state[<span class="s">"tasks"</span>][i][<span class="s">"sessions"</span>] += <span class="n">1</span>
+    <span class="k">if</span> mode == <span class="s">"focus"</span>:
+        state[<span class="s">"mode"</span>] = <span class="s">"long"</span> <span class="k">if</span> len(focus_log()) % <span class="n">4</span> == <span class="n">0</span> <span class="k">else</span> <span class="s">"short"</span>
+    <span class="k">else</span>:
+        state[<span class="s">"mode"</span>] = <span class="s">"focus"</span>
+    reset()
+    ui.chime()
+
+<span class="k">fn</span> tick():
+    <span class="k">if</span> running() <span class="k">and</span> remaining() &lt;= <span class="n">0</span>:
+        finish()</code></pre>
+
+<h3>3. What is drawn</h3>
+<p>A screen is a function that returns elements, in the style of React. Buttons carry the Adz function to call when they
+are pressed; after every event the screen function runs again.</p>
+<pre class="code" tabindex="0"><code><span class="k">fn</span> mode_button(mode: str):
+    <span class="k">return</span> press(TEXT[mode], || set_mode(mode), <span class="s">""</span>, {<span class="s">"aria-pressed"</span>: <span class="s">"true"</span> <span class="k">if</span> state[<span class="s">"mode"</span>] == mode <span class="k">else</span> <span class="s">"false"</span>})
+
+<span class="k">fn</span> timer_card():
+    <span class="k">let</span> go = TEXT[<span class="s">"pause"</span>] <span class="k">if</span> running() <span class="k">else</span> (TEXT[<span class="s">"resume"</span>] <span class="k">if</span> state[<span class="s">"left"</span>] &gt;= <span class="n">0</span> <span class="k">else</span> TEXT[<span class="s">"start"</span>])
+    <span class="k">return</span> ui.el(<span class="s">"section"</span>, [
+        ui.el(<span class="s">"div"</span>, [<span class="s">"focus"</span>, <span class="s">"short"</span>, <span class="s">"long"</span>].map(mode_button), <span class="s">"modes"</span>, {}, {<span class="s">"role"</span>: <span class="s">"group"</span>}),
+        ring(),
+        ui.el(<span class="s">"div"</span>, [press(go, pause <span class="k">if</span> running() <span class="k">else</span> start, <span class="s">"primary"</span>), press(TEXT[<span class="s">"reset"</span>], reset)], <span class="s">"buttons"</span>),
+        ui.timer(<span class="n">0.25</span>, tick) <span class="k">if</span> running() <span class="k">else</span> None], <span class="s">"timer"</span>, {}, {<span class="s">"aria-label"</span>: TEXT[<span class="s">"timer"</span>]})</code></pre>
+<p>The top-level function puts the cards together, and the last line opens the window (or, on the web, the page):</p>
+<pre class="code" tabindex="0"><code><span class="k">fn</span> app():
+    <span class="k">let</span> s = stats()
+    <span class="k">let</span> rank = s[<span class="s">"rank"</span>]
+    <span class="k">let</span> above = rank + <span class="n">1</span>
+    <span class="k">let</span> standing = <span class="s">f"{RANKS[rank]} · {FLOORS[above] - s['total']} to {RANKS[above]}"</span> <span class="k">if</span> above &lt; len(RANKS) <span class="k">else</span> <span class="s">f"{RANKS[rank]} · {TEXT['top']}"</span>
+    <span class="k">return</span> ui.el(<span class="s">"div"</span>, [
+        ui.style(look.CSS),
+        ui.el(<span class="s">"header"</span>, [ui.title(APP), ui.el(<span class="s">"div"</span>, [standing], <span class="s">"rank"</span>, {}, {<span class="s">"role"</span>: <span class="s">"status"</span>, <span class="s">"style"</span>: <span class="s">"--rank:"</span> + RANK_COLORS[rank]})]),
+        timer_card(),
+        tasks_card(),
+        stats_card(s),
+        ui.el(<span class="s">"p"</span>, [TEXT[<span class="s">"note"</span>]], <span class="s">"note"</span>)], <span class="s">"column"</span>, {}, {<span class="s">"data-mode"</span>: state[<span class="s">"mode"</span>]})
+
+publish()
+ui.run(app, title=APP, width=<span class="n">480</span>, height=<span class="n">780</span>)</code></pre>
+
+<h3>Built three ways</h3>
+<pre class="code" tabindex="0"><code>adz focus.adz                                   run it
+adz build focus.adz -o focus.exe --window       Windows app without a console
+adz tools/webapp.adz focus.adz site "Focus"     static page for the web and the phone</code></pre>
+
+<h3>How it compares with the C# version</h3>
+<p>Measured on one Windows 11 laptop. The C# version is a window around a JavaScript page.</p>
+<div class="scroll" tabindex="0"><table>
+<tr><th>Measure</th><th>C#</th><th>Adz</th></tr>
+<tr><td>Start until the screen is usable</td><td>2.93 s</td><td>0.87 s</td></tr>
+<tr><td>Memory of the app's own process</td><td>29 MB</td><td>6 MB</td></tr>
+<tr><td>Processor with the timer running</td><td>20.6 %</td><td>20.8 %</td></tr>
+<tr><td>Click to new screen, 500 sessions and 20 tasks</td><td>4.9 ms</td><td>15 to 26 ms</td></tr>
+</table></div>
+<p>Adz starts faster and uses less memory, but each click redraws the whole screen, so clicks are slower. 15 to 26 ms is
+well under the 100 ms people notice (it was 34 ms before the statistics were cached). The smallest program, one printed
+line, starts in 20 ms in Adz and 38 ms in C#. Plain speed of the language is still behind C# (a function-call test is
+about 60 times slower, after the interpreter became about twice as fast this month); a faster evaluator is being worked on.</p>
+
+<h2 id="aicli">How AI CLI is made</h2>
+<p>The prompt is Adz. The parts Adz cannot do itself (start programs, read a line, change folder) are a small C++ library,
+called through <code>ffi</code>. Each C++ function is one line in Adz:</p>
+<pre class="code" tabindex="0"><code><span class="k">fn</span> core(name: str, signature: str):
+    <span class="k">return</span> ffi.func(<span class="s">"aicli_core.dll"</span>, name, signature)
+
+<span class="k">let</span> setup = core(<span class="s">"ai_setup"</span>, <span class="s">"void()"</span>)
+
+<span class="k">let</span> write = core(<span class="s">"ai_write"</span>, <span class="s">"void(str)"</span>)
+
+<span class="k">let</span> run_args = core(<span class="s">"ai_run"</span>, <span class="s">"i32(str)"</span>)
+
+<span class="k">fn</span> hit_limit(text: str) -&gt; bool:
+    <span class="k">let</span> low = text.lower()
+    <span class="k">return</span> LIMITS.any(|phrase| low.contains(phrase))</code></pre>
+<p>Everything else, such as <code>/claude</code>, <code>/swap</code> and the switch to Codex when Claude Code hits a usage
+limit, is ordinary Adz code.</p>
+
+</main>
+<footer>Adz Systems &middot; <a href="https://github.com/adzsys">github.com/adzsys</a></footer>
+</body>
+</html>

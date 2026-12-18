@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speed - Adz</title>
+<meta name="description" content="Adz is a small, safe, readable programming language.">
+<link rel="icon" href="adz.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="brand" href="index.html"><img src="adz.png" alt="" width="32" height="32">Adz</a><nav><a href="index.html">Overview</a><a href="docs.html">Documentation</a><a href="examples.html">Examples</a><a href="play.html">Try it</a><a href="speed.html" aria-current=page>Speed</a><a href="uses.html">Use cases</a><a href="apps.html">Apps</a></nav></header>
+<main>
+<h1>Speed</h1>
+<p>The same programs in seven languages. Milliseconds from start to finish; lower is better.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Benchmark times"><table class="times">
+<tr><th>Benchmark</th><th>Adz</th><th>C++</th><th>Rust</th><th>Java</th><th>JavaScript</th><th>Julia</th><th>Python</th></tr>
+<tr><th scope=row>Recursive fib(32)</th><td>268</td><td>31</td><td>40</td><td>349</td><td>210</td><td>1934</td><td>1777</td></tr>
+<tr><th scope=row>Float loop, 30 million steps</th><td>272</td><td>70</td><td>77</td><td>460</td><td>232</td><td>2089</td><td>14844</td></tr>
+<tr><th scope=row>Primes below 5 million</th><td>400</td><td>65</td><td>77</td><td>354</td><td>293</td><td>1844</td><td>2817</td></tr>
+<tr><th scope=row>Build and split 300,000 words</th><td>361</td><td>67</td><td>48</td><td>420</td><td>283</td><td>2106</td><td>688</td></tr>
+<tr><th scope=row>2 million dictionary updates</th><td>591</td><td>100</td><td>106</td><td>449</td><td>283</td><td>2062</td><td>1611</td></tr>
+<tr><th scope=row>3 million method calls</th><td>244</td><td>78</td><td>45</td><td>326</td><td>144</td><td>1870</td><td>1565</td></tr>
+<tr><th scope=row>Matrix product on lists</th><td>290</td><td>38</td><td>46</td><td>336</td><td>201</td><td>2384</td><td>2411</td></tr>
+<tr><th scope=row>Start-up alone</th><td>46</td><td>20</td><td>20</td><td>335</td><td>132</td><td>1878</td><td>95</td></tr>
+</table></div>
+<p class="label">Best of 5 runs, the languages taking turns, on one Windows laptop in December 2026; read the figures as
+rough. Versions: Adz 0.4, g++ 16.1 (-O3), rustc 1.100 (opt-level 3), Java 25, Node.js 26, Julia 1.13, CPython 3.14.</p>
+<p>C++ and Rust are several times faster than Adz. Times include each runtime's start-up, which is most of the time for
+Java and Julia here; longer-running programs favour just-in-time compilers more. NumPy and other native libraries are not
+part of the comparison.</p>
+</main>
+<footer>Adz Systems &middot; <a href="https://github.com/adzsys">github.com/adzsys</a></footer>
+</body>
+</html>

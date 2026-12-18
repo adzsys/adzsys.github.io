@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try Adz</title>
+<meta name="description" content="Adz is a small, safe, readable programming language.">
+<link rel="icon" href="adz.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="brand" href="index.html"><img src="adz.png" alt="" width="32" height="32">Adz</a><nav><a href="index.html">Overview</a><a href="docs.html">Documentation</a><a href="examples.html">Examples</a><a href="play.html" aria-current=page>Try it</a><a href="speed.html">Speed</a><a href="uses.html">Use cases</a><a href="apps.html">Apps</a></nav></header>
+<main>
+<h1>Try Adz</h1>
+<p>The program runs in your browser and is not sent anywhere. The browser version is slower than the native one.</p>
+<div class="bar"><label for="example">Example</label><select id="example"></select>
+<button id="run" class="button primary" title="Ctrl+Enter">Run</button><button id="stop" class="button" disabled>Stop</button>
+<span id="status" role="status"></span></div>
+<textarea id="code" aria-label="Adz program" spellcheck="false" autocapitalize="off"></textarea>
+<p class="label">Ctrl+Enter runs. Tab indents; press Esc and then Tab to leave the editor.</p>
+<h2>Output</h2>
+<pre id="output" aria-live="polite"></pre>
+<noscript><p>Running programs needs JavaScript.</p></noscript>
+<script src="play.js"></script>
+</main>
+<footer>Adz Systems &middot; <a href="https://github.com/adzsys">github.com/adzsys</a></footer>
+</body>
+</html>
